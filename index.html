@@ -1,174 +1,553 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoreNuTen | Smart City Infrastructure Intelligence</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .mercury-text { color: #E5E7EB; }
-        .mercury-border { border-color: #374151; }
-        .glow-silver { box-shadow: 0 0 20px rgba(229, 231, 235, 0.1); }
-        .terminal-cursor::after { content: '_'; animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreNuTen | Autonomous AI-Blockchain Entity for Self-Governing Smart Cities</title>
+<meta name="description" content="CoreNuTen is a self-governing AI-blockchain entity that senses, decides, acts, and verifies its own operation while building autonomous smart-city infrastructure end to end — no human bottleneck in the loop.">
+<link rel="canonical" href="https://corenuten.xyz/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#06090C">
+<meta name="author" content="CoreNuTen">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreNuTen">
+<meta property="og:title" content="CoreNuTen | An Entity That Runs Itself">
+<meta property="og:description" content="A self-governing AI-blockchain entity that senses, decides, acts, and verifies its own operation — then runs the same closed loop for every smart city it deploys.">
+<meta property="og:url" content="https://corenuten.xyz/">
+<meta property="og:image" content="https://corenuten.xyz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoreNuTen | An Entity That Runs Itself">
+<meta name="twitter:description" content="Self-governing AI-blockchain entity: sense, decide, act, verify, learn — closed-loop, on-chain, no human bottleneck.">
+<meta name="twitter:image" content="https://corenuten.xyz/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2306090C'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%237FF3C0'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://corenuten.xyz/#organization",
+      "name": "CoreNuTen",
+      "url": "https://corenuten.xyz",
+      "description": "Self-governing AI-blockchain entity operating autonomous smart-city infrastructure end to end — sense, decide, act, verify, learn, on-chain, without human approval loops.",
+      "email": "nexus@corenuten.xyz",
+      "foundingDate": "2025",
+      "knowsAbout": ["Autonomous AI agents", "Blockchain governance", "Smart city infrastructure", "Bittensor", "Zero-knowledge proofs", "DePIN", "DAO governance"],
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://corenuten.xyz/#website",
+      "url": "https://corenuten.xyz",
+      "name": "CoreNuTen",
+      "publisher": { "@id": "https://corenuten.xyz/#organization" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://corenuten.xyz/#webpage",
+      "url": "https://corenuten.xyz/",
+      "name": "CoreNuTen | An Entity That Runs Itself",
+      "isPartOf": { "@id": "https://corenuten.xyz/#website" },
+      "about": { "@id": "https://corenuten.xyz/#organization" },
+      "description": "CoreNuTen is a self-governing AI-blockchain entity that senses, decides, acts, and verifies its own operation while building autonomous smart-city infrastructure end to end."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://corenuten.xyz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CoreNuTen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CoreNuTen is a self-governing AI-blockchain entity that runs a closed sense-decide-act-verify-learn loop on its own treasury and infrastructure, then runs the same loop for every smart city it deploys — without a human approving each cycle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does CoreNuTen's autonomous loop work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CoreNuTen runs five continuous on-chain stages: Sense (oracle-fed telemetry ingestion), Decide (Bittensor-coordinated agent proposals against a fixed reward function), Act (Base/L2 on-chain execution), Verify (independent ZK-proof attestation against sensed telemetry), and Learn (reward-weighted updates to agent weights and DAO parameters that feed back into Sense)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What blockchain and AI stack does CoreNuTen use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CoreNuTen's AI core runs on Bittensor (TAO), settlement runs on Base / L2 zkEVM, compute is sourced via DePIN networks such as Render, and privacy/compliance use zero-knowledge proofs aligned with MiCA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What human oversight does CoreNuTen retain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nexus DAO token-holders retain a single, optional emergency-pause right over the loop. Sensing, proposing, executing, verifying, and learning otherwise run without a queue, ticket, or human sign-off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are CoreNuTen's three architectural pillars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vault handles ethical governance and on-chain policy verifiability; Forge runs autonomous energy-grid and IoT infrastructure optimization; Lab runs neuromorphic and quantum-informed simulation R&D to forecast smart-city efficiency gains before deployment."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root{
+    --void:#06090C;
+    --panel:#0D1114;
+    --panel-2:#0A0D10;
+    --line:#1B2226;
+    --line-soft:#131719;
+    --bone:#E9EDEE;
+    --ash:#8A9399;
+    --ash-dim:#4E555A;
+    --pulse:#7FF3C0;
+    --pulse-dim:#2E4B41;
+    --flux:#E8935C;
+    --flux-dim:#4A3626;
+  }
+  *{ box-sizing:border-box; }
+  html{ background:var(--void); }
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--void);
+    color:var(--bone);
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-display{ font-family:'Unbounded', sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono', monospace; }
+
+  ::selection{ background:var(--pulse); color:#03110C; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--pulse); outline-offset:3px; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.03; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* --- signature: the loop spine --- */
+  .spine-line{ stroke:var(--line); stroke-width:1.5; fill:none; }
+  .spine-active{ stroke:var(--pulse); stroke-width:1.5; fill:none; stroke-dasharray:6 8; animation:flow 3.5s linear infinite; }
+  @keyframes flow{ to{ stroke-dashoffset:-140; } }
+  .spine-node{ fill:var(--void); stroke:var(--pulse); stroke-width:2; }
+  .spine-node.dim{ stroke:var(--ash-dim); }
+
+  .node-dot{ position:absolute; width:6px; height:6px; border-radius:999px; background:var(--pulse); box-shadow:0 0 10px 1px rgba(127,243,192,.55); animation:pulse 2.6s ease-in-out infinite; }
+  .node-dot.dim{ background:var(--ash-dim); box-shadow:none; animation-duration:4s; }
+  @keyframes pulse{ 0%,100%{ opacity:.35; transform:scale(.85); } 50%{ opacity:1; transform:scale(1.15); } }
+
+  .terminal-cursor::after{ content:'_'; animation:blink 1s step-end infinite; color:var(--pulse); }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .fade-up{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .node-dot, .terminal-cursor::after, .fade-up, .spine-active{ animation:none !important; transition:none !important; }
+    .fade-up{ opacity:1; transform:none; }
+  }
+
+  .stat-tick{ font-variant-numeric: tabular-nums; }
+
+  .loop-track{ position:relative; }
+  .loop-track::before{
+    content:''; position:absolute; left:20px; top:0; bottom:0; width:1px; background:var(--line);
+  }
+  .loop-track.city::before{ background:var(--line); }
+
+  .ring{ border-radius:999px; }
+</style>
 </head>
 <body class="selection:bg-white selection:text-black">
+<div class="grain" aria-hidden="true"></div>
 
-    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-sm border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="font-bold tracking-tighter text-xl uppercase flex items-center gap-2">
-                <div class="w-3 h-3 bg-zinc-300 rounded-full"></div> CoreNuTen
-            </div>
-            <div class="hidden md:flex gap-10 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                <a href="#roadmap" class="hover:text-white transition">48_Month_Timeline</a>
-                <a href="#pillars" class="hover:text-white transition">Pillars</a>
-                <a href="#intelligence" class="hover:text-white transition">DeFAI_Lab</a>
-                <a href="mailto:nexus@corenuten.xyz" class="text-white border border-zinc-700 px-4 py-1 hover:bg-zinc-100 hover:text-black transition">Init_Nexus</a>
-            </div>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 font-mono text-xs">Skip to main content</a>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-black/85 backdrop-blur-md border-b" style="border-color:var(--line)">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-bold tracking-tight text-lg flex items-center gap-2.5">
+      <span class="w-2 h-2 ring" style="background:var(--pulse); box-shadow:0 0 0 3px rgba(127,243,192,.15)"></span>
+      CoreNuTen
+    </a>
+    <div class="hidden md:flex items-center gap-9 font-mono text-[11px] uppercase tracking-widest" style="color:var(--ash)">
+      <a href="#loop" class="hover:text-white transition-colors">The Loop</a>
+      <a href="#pillars" class="hover:text-white transition-colors">Pillars</a>
+      <a href="#city" class="hover:text-white transition-colors">City Layer</a>
+      <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
+      <a href="mailto:nexus@corenuten.xyz" class="text-white border px-4 py-1.5 hover:bg-white hover:text-black transition-colors" style="border-color:var(--line)">Init Nexus</a>
+    </div>
+    <a href="mailto:nexus@corenuten.xyz" class="md:hidden font-mono text-[11px] uppercase text-white border px-3 py-1.5" style="border-color:var(--line)">Init</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div>
+        <div class="mb-5 font-mono text-[11px] uppercase tracking-[0.35em] flex items-center gap-2" style="color:var(--pulse)">
+          <span class="w-1.5 h-1.5 ring" style="background:var(--pulse)"></span>
+          No human in the loop &mdash; by design
         </div>
-    </nav>
-
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-20">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div>
-                <div class="mb-4 font-mono text-xs text-zinc-400 uppercase tracking-[0.4em]">// PROJECT_CORENUTEN_RELOADED</div>
-                <h1 class="text-6xl md:text-8xl font-bold tracking-tight leading-[0.85] mb-8 mercury-text">
-                    FOUNDATIONAL <br> INFRASTRUCTURE.
-                </h1>
-                <p class="max-w-md text-zinc-500 text-lg leading-relaxed mb-10">
-                    A verifiable intelligence platform for smart city deployment. We merge AI-blockchain telemetry to monitor ethical governance, DLT milestones, and autonomous urban systems.
-                </p>
-                <div class="flex gap-4 font-mono text-[10px] uppercase">
-                    <span class="text-zinc-700">ISO-Aligned</span>
-                    <span class="text-zinc-700">Quantum-Shielded</span>
-                    <span class="text-zinc-700">DeFAI_ACTIVE</span>
-                </div>
-            </div>
-
-            <div class="bg-zinc-950 border border-zinc-800 rounded-sm p-4 font-mono text-[11px] h-[360px] shadow-2xl relative">
-                <div class="flex items-center justify-between mb-4 border-b border-zinc-900 pb-2 text-zinc-600">
-                    <span>Terminal: URBAN_SIM_v4.1</span>
-                    <span id="sim-clock">2026.01.08.23:11</span>
-                </div>
-                <div id="terminal-content" class="text-zinc-400 space-y-1">
-                    <p class="text-zinc-200">> CoreNuTen initializing...</p>
-                </div>
-                <div class="absolute bottom-4 left-4 text-zinc-600 terminal-cursor">_ Root@Nexus-Node:</div>
-            </div>
+        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight leading-[0.94] mb-7" style="color:var(--bone)">
+          An entity<br>that runs itself.
+        </h1>
+        <p class="max-w-md text-lg leading-relaxed mb-10" style="color:var(--ash)">
+          CoreNuTen is a closed-loop AI-blockchain organism. It senses telemetry, decides through autonomous agents, acts on-chain, verifies against oracles, and learns &mdash; then does the same for every smart city it deploys. End to end, without a human bottleneck.
+        </p>
+        <div class="flex flex-wrap gap-3 mb-10">
+          <a href="#loop" class="font-mono text-[11px] uppercase tracking-widest bg-white text-black px-5 py-3 hover:bg-zinc-200 transition-colors">See the Loop</a>
+          <a href="#city" class="font-mono text-[11px] uppercase tracking-widest border px-5 py-3 hover:border-white transition-colors" style="border-color:var(--line); color:var(--bone)">City Layer</a>
         </div>
-    </section>
-
-    <section id="pillars" class="py-32 border-t border-zinc-900 px-6">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="font-mono text-[10px] text-zinc-500 uppercase tracking-[0.5em] mb-12">// ARCHITECTURAL_PILLARS</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 border-l border-t border-zinc-900">
-                <div class="p-10 border-r border-b border-zinc-900 hover:bg-zinc-950 transition-all">
-                    <p class="font-mono text-zinc-400 text-[10px] mb-6 tracking-widest">[ PILLAR_01: VAULT ]</p>
-                    <h3 class="text-2xl font-bold mb-4">Ethical Governance</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">On-chain tracking of urban policy and deliverable verifiability via decentralized oracles.</p>
-                </div>
-                <div class="p-10 border-r border-b border-zinc-900 hover:bg-zinc-950 transition-all">
-                    <p class="font-mono text-zinc-400 text-[10px] mb-6 tracking-widest">[ PILLAR_02: FORGE ]</p>
-                    <h3 class="text-2xl font-bold mb-4">Autonomous Systems</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">Smart energy grids and IoT infrastructure optimized by real-time AI agents.</p>
-                </div>
-                <div class="p-10 border-r border-b border-zinc-900 hover:bg-zinc-950 transition-all">
-                    <p class="font-mono text-zinc-400 text-[10px] mb-6 tracking-widest">[ PILLAR_03: LAB ]</p>
-                    <h3 class="text-2xl font-bold mb-4">Simulation R&D</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">Neuromorphic and quantum computing models predicting smart city efficiency gains.</p>
-                </div>
-            </div>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-wider" style="color:var(--ash-dim)">
+          <span>Self-Governing</span>
+          <span>Oracle-Verified</span>
+          <span>Zero-Downtime Autonomy</span>
         </div>
-    </section>
+      </div>
 
-    <section id="roadmap" class="py-32 bg-zinc-950/20 border-t border-zinc-900 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex justify-between items-end mb-16">
-                <div>
-                    <p class="font-mono text-xs text-zinc-600 uppercase mb-4 tracking-widest">Verification: April 2025 – April 2029</p>
-                    <h2 class="text-5xl font-bold mercury-text">DYNAMIC ROADMAP.</h2>
-                </div>
-                <div class="font-mono text-[10px] border border-zinc-800 p-2 text-zinc-500 uppercase">
-                    Status: Phase_02_Active
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-zinc-900 border border-zinc-900">
-                <div class="bg-black p-8">
-                    <span class="font-mono text-xs text-zinc-700">PHASE_01</span>
-                    <h4 class="font-bold my-4">Initiation</h4>
-                    <p class="text-xs text-zinc-500 leading-relaxed uppercase tracking-tighter">Apr 2025 - Oct 2025: Deployment of Vault 1.0 & Forge Beta.</p>
-                </div>
-                <div class="bg-zinc-950 p-8 border-l border-zinc-900">
-                    <span class="font-mono text-xs text-zinc-400">PHASE_02</span>
-                    <h4 class="font-bold my-4">Intelligence</h4>
-                    <p class="text-xs text-zinc-300 leading-relaxed uppercase tracking-tighter">Oct 2025 - Oct 2026: Lab simulation rollout. Agentic AI integration.</p>
-                </div>
-                <div class="bg-black p-8">
-                    <span class="font-mono text-xs text-zinc-700">PHASE_03</span>
-                    <h4 class="font-bold my-4">Expansion</h4>
-                    <p class="text-xs text-zinc-500 leading-relaxed uppercase tracking-tighter">Oct 2026 - Oct 2027: Academy Nexus launch. IoT scaling.</p>
-                </div>
-                <div class="bg-black p-8">
-                    <span class="font-mono text-xs text-zinc-700">PHASE_04</span>
-                    <h4 class="font-bold my-4">Standardization</h4>
-                    <p class="text-xs text-zinc-500 leading-relaxed uppercase tracking-tighter">Oct 2027 - Apr 2029: Global ISO certification & Nexus DAO.</p>
-                </div>
-            </div>
+      <!-- Signature: live dual-loop organism panel -->
+      <div class="rounded-sm p-4 shadow-2xl relative" style="background:var(--panel); border:1px solid var(--line)">
+        <svg viewBox="0 0 400 220" class="w-full h-48" aria-hidden="true">
+          <!-- org loop (top ring) -->
+          <path d="M 60 60 A 90 40 0 1 1 60 61" class="spine-line"></path>
+          <path d="M 60 60 A 90 40 0 1 1 60 61" class="spine-active"></path>
+          <!-- city loop (bottom ring) -->
+          <path d="M 340 160 A 90 40 0 1 0 340 159" class="spine-line"></path>
+          <path d="M 340 160 A 90 40 0 1 0 340 159" class="spine-active" style="animation-delay:1.2s"></path>
+          <!-- bridge -->
+          <line x1="150" y1="60" x2="250" y2="160" class="spine-line"></line>
+          <circle cx="60" cy="60" r="4" class="spine-node"></circle>
+          <circle cx="150" cy="60" r="4" class="spine-node dim"></circle>
+          <circle cx="250" cy="160" r="4" class="spine-node dim"></circle>
+          <circle cx="340" cy="160" r="4" class="spine-node"></circle>
+        </svg>
+        <div class="flex items-center justify-between mb-3 border-b pb-2 font-mono text-[11px]" style="border-color:var(--line-soft); color:var(--ash-dim)">
+          <span>Node: ORG &harr; CITY</span>
+          <span id="sim-clock" class="stat-tick">&mdash;</span>
         </div>
-    </section>
-
-    <section id="stack" class="py-32 border-t border-zinc-900 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-2 md:grid-cols-4 font-mono text-[10px] uppercase gap-1">
-                <div class="bg-zinc-950 p-6 border border-zinc-900"><span class="text-zinc-600">AI_Core:</span><br>Bittensor (TAO)</div>
-                <div class="bg-zinc-950 p-6 border border-zinc-900"><span class="text-zinc-600">Protocol:</span><br>Solana / L2 zkEVM</div>
-                <div class="bg-zinc-950 p-6 border border-zinc-900"><span class="text-zinc-600">Compute:</span><br>DePIN / Render</div>
-                <div class="bg-zinc-950 p-6 border border-zinc-900"><span class="text-zinc-600">Privacy:</span><br>ZK-Proofs / MiCA</div>
-            </div>
+        <div id="terminal-content" class="font-mono text-[11px] space-y-1 h-32 overflow-hidden" style="color:var(--ash)" aria-live="polite">
+          <p style="color:var(--bone)">&gt; CoreNuTen self-check: initializing&hellip;</p>
         </div>
-    </section>
+        <div class="mt-3 font-mono text-[10px] terminal-cursor" style="color:var(--ash-dim)">Root@Nexus-Node:</div>
+      </div>
+    </div>
+  </section>
 
-    <footer class="py-20 border-t border-zinc-900 px-6 text-zinc-700 font-mono text-[10px] uppercase tracking-widest">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <span>© 2026 CoreNuTen // Foundational Smart City Infrastructure</span>
-            <div class="flex gap-8">
-                <a href="#" class="hover:text-white transition">Ethical_Audits</a>
-                <a href="#" class="hover:text-white transition">DeFAI_Market</a>
-                <a href="#" class="hover:text-white transition">ISO_Tracker</a>
-            </div>
+  <!-- STATS STRIP -->
+  <section class="border-t py-10 px-6" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 font-mono">
+      <div>
+        <div class="text-3xl font-display font-bold" style="color:var(--bone)">0</div>
+        <div class="text-[10px] uppercase tracking-widest mt-1" style="color:var(--ash-dim)">Manual Approvals Required</div>
+      </div>
+      <div>
+        <div class="text-3xl font-display font-bold" style="color:var(--bone)">5</div>
+        <div class="text-[10px] uppercase tracking-widest mt-1" style="color:var(--ash-dim)">Stages, Sense to Learn</div>
+      </div>
+      <div>
+        <div class="text-3xl font-display font-bold" style="color:var(--bone)">50K+</div>
+        <div class="text-[10px] uppercase tracking-widest mt-1" style="color:var(--ash-dim)">Connected Agents</div>
+      </div>
+      <div>
+        <div class="text-3xl font-display font-bold" style="color:var(--bone)">100%</div>
+        <div class="text-[10px] uppercase tracking-widest mt-1" style="color:var(--ash-dim)">On-Chain Milestones</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LOOP: org-level autonomy -->
+  <section id="loop" class="py-28 px-6 border-t" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-16">
+        <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-6" style="color:var(--ash-dim)">The Loop &mdash; Org Layer</h2>
+        <h3 class="font-display text-4xl font-bold mb-6" style="color:var(--bone)">CoreNuTen governs itself the same way it governs the city.</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--ash)">
+          There is no separate "management layer" sitting outside the system. The five stages below run continuously, on-chain, and re-trigger each other automatically &mdash; a decision that fails verification is rolled back and re-proposed, not escalated to a person.
+        </p>
+      </div>
+
+      <div class="loop-track grid grid-cols-1 gap-10 pl-12 relative">
+        <article class="relative">
+          <span class="absolute -left-12 top-0 w-10 h-10 flex items-center justify-center rounded-full font-mono text-xs" style="background:var(--panel); border:1px solid var(--pulse-dim); color:var(--pulse)">01</span>
+          <p class="font-mono text-[10px] mb-2 tracking-widest" style="color:var(--pulse)">SENSE</p>
+          <h4 class="font-display text-xl font-bold mb-2" style="color:var(--bone)">Telemetry ingestion</h4>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color:var(--ash)">IoT and on-chain feeds are pulled continuously through oracle networks &mdash; energy load, traffic, treasury state, agent health &mdash; with no polling schedule set by a human operator.</p>
+        </article>
+        <article class="relative">
+          <span class="absolute -left-12 top-0 w-10 h-10 flex items-center justify-center rounded-full font-mono text-xs" style="background:var(--panel); border:1px solid var(--pulse-dim); color:var(--pulse)">02</span>
+          <p class="font-mono text-[10px] mb-2 tracking-widest" style="color:var(--pulse)">DECIDE</p>
+          <h4 class="font-display text-xl font-bold mb-2" style="color:var(--bone)">Agentic proposal</h4>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color:var(--ash)">Bittensor-coordinated agents price, rank, and select the next action &mdash; a microgrid rebalance, a treasury allocation, a policy update &mdash; against a fixed reward function, not a discretionary call.</p>
+        </article>
+        <article class="relative">
+          <span class="absolute -left-12 top-0 w-10 h-10 flex items-center justify-center rounded-full font-mono text-xs" style="background:var(--panel); border:1px solid var(--pulse-dim); color:var(--pulse)">03</span>
+          <p class="font-mono text-[10px] mb-2 tracking-widest" style="color:var(--pulse)">ACT</p>
+          <h4 class="font-display text-xl font-bold mb-2" style="color:var(--bone)">On-chain execution</h4>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color:var(--ash)">The chosen action settles as a Base / L2 transaction. Capital moves, a contract updates, a milestone is written &mdash; the same block that records intent records the outcome.</p>
+        </article>
+        <article class="relative">
+          <span class="absolute -left-12 top-0 w-10 h-10 flex items-center justify-center rounded-full font-mono text-xs" style="background:var(--panel); border:1px solid var(--pulse-dim); color:var(--pulse)">04</span>
+          <p class="font-mono text-[10px] mb-2 tracking-widest" style="color:var(--pulse)">VERIFY</p>
+          <h4 class="font-display text-xl font-bold mb-2" style="color:var(--bone)">Independent attestation</h4>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color:var(--ash)">A separate verifier set checks the outcome against the sensed telemetry using ZK proofs. Anything that fails is reverted automatically &mdash; not flagged for review.</p>
+        </article>
+        <article class="relative">
+          <span class="absolute -left-12 top-0 w-10 h-10 flex items-center justify-center rounded-full font-mono text-xs" style="background:var(--panel); border:1px solid var(--flux-dim); color:var(--flux)">05</span>
+          <p class="font-mono text-[10px] mb-2 tracking-widest" style="color:var(--flux)">LEARN</p>
+          <h4 class="font-display text-xl font-bold mb-2" style="color:var(--bone)">Reward-weighted update</h4>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color:var(--ash)">Verified outcomes update agent weights and DAO parameters directly, feeding straight back into Sense. The loop closes itself.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section id="pillars" class="py-28 border-t px-6" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-12" style="color:var(--ash-dim)">Architectural Pillars</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 border-l border-t" style="border-color:var(--line)">
+        <article class="p-10 border-r border-b transition-colors hover:bg-white/[0.02]" style="border-color:var(--line)">
+          <p class="font-mono text-[10px] mb-6 tracking-widest" style="color:var(--pulse)">VAULT</p>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color:var(--bone)">Ethical Governance</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">On-chain tracking of urban policy and deliverable verifiability via decentralized oracles &mdash; every milestone claim is checkable against the ledger, with no gatekeeper in between.</p>
+        </article>
+        <article class="p-10 border-r border-b transition-colors hover:bg-white/[0.02]" style="border-color:var(--line)">
+          <p class="font-mono text-[10px] mb-6 tracking-widest" style="color:var(--pulse)">FORGE</p>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color:var(--bone)">Autonomous Systems</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">Smart energy grids and IoT infrastructure optimized in real time by autonomous agents, with telemetry synced through verifiable oracle feeds.</p>
+        </article>
+        <article class="p-10 border-r border-b transition-colors hover:bg-white/[0.02]" style="border-color:var(--line)">
+          <p class="font-mono text-[10px] mb-6 tracking-widest" style="color:var(--pulse)">LAB</p>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color:var(--bone)">Simulation R&amp;D</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">Neuromorphic and quantum-informed models forecast smart city efficiency gains before deployment, reducing costly field iteration.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY LAYER: the loop mirrored at city scale -->
+  <section id="city" class="py-28 px-6 border-t" style="border-color:var(--line); background:linear-gradient(180deg, transparent, rgba(232,147,92,.03), transparent)">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div>
+        <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-6" style="color:var(--ash-dim)">The Loop &mdash; City Layer</h2>
+        <h3 class="font-display text-4xl font-bold mb-6" style="color:var(--bone)">Same loop, run on a city instead of a treasury.</h3>
+        <p class="text-sm leading-relaxed mb-8" style="color:var(--ash)">
+          A CoreNuTen deployment doesn't hand a city government a dashboard and a service contract. It hands over a closed loop: the same sense &rarr; decide &rarr; act &rarr; verify &rarr; learn cycle, scoped to that city's own infrastructure, running end to end without a CoreNuTen employee approving each cycle.
+        </p>
+        <ul class="space-y-3 font-mono text-xs" style="color:var(--ash)">
+          <li class="flex gap-3"><span style="color:var(--flux)">&rarr;</span> Energy and traffic load rebalanced by agents, not dispatchers</li>
+          <li class="flex gap-3"><span style="color:var(--flux)">&rarr;</span> Milestones settle on-chain the moment they verify, not on a billing cycle</li>
+          <li class="flex gap-3"><span style="color:var(--flux)">&rarr;</span> City council sees the same ledger CoreNuTen sees &mdash; nothing withheld for review</li>
+        </ul>
+      </div>
+      <div class="rounded-sm p-6" style="background:var(--panel); border:1px solid var(--line)">
+        <p class="font-mono text-[10px] uppercase tracking-widest mb-5" style="color:var(--ash-dim)">Live Simulation Log</p>
+        <div id="lab-log" class="font-mono text-[11px] space-y-2 h-64 overflow-hidden" style="color:var(--ash)" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="py-28 px-6 border-t" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between md:items-end mb-16 gap-6">
+        <div>
+          <p class="font-mono text-xs uppercase mb-4 tracking-widest" style="color:var(--ash-dim)">Verification: April 2025 &ndash; April 2029</p>
+          <h2 class="font-display text-5xl font-bold" style="color:var(--bone)">From assisted to unattended.</h2>
         </div>
-    </footer>
+        <div class="font-mono text-[10px] border p-2 uppercase self-start" style="border-color:var(--line); color:var(--pulse)">
+          Status: Phase 02 Active
+        </div>
+      </div>
 
-    <script>
-        const logs = [
-            "Vault.v1: DLT-verified milestones tracked on Ethereum.",
-            "Forge.v1: IoT telemetry synced via Chainlink Oracles.",
-            "Lab_Agent: Running smart-energy simulation for Q4 2026.",
-            "Nexus: 50,000+ autonomous agents connected.",
-            "Security: Quantum-resistant cryptography active.",
-            "Sustainability: Real-time carbon credit audit confirmed.",
-            "Phase_02 Deliverable: AI Pattern Recognition enabled.",
-            "Standardization: UNESCO Ethics alignment check complete."
-        ];
-        
-        const terminal = document.getElementById('terminal-content');
-        let i = 0;
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-px" style="background:var(--line)">
+        <div class="p-8" style="background:var(--panel)">
+          <span class="font-mono text-xs" style="color:var(--pulse)">PHASE 01</span>
+          <h4 class="font-display font-bold text-lg my-4" style="color:var(--bone)">Initiation</h4>
+          <p class="text-xs leading-relaxed" style="color:var(--ash-dim)">Apr&ndash;Oct 2025 &middot; Vault 1.0 and Forge Beta deploy with human sign-off on every action.</p>
+        </div>
+        <div class="p-8" style="background:var(--panel)">
+          <span class="font-mono text-xs" style="color:var(--pulse)">PHASE 02</span>
+          <h4 class="font-display font-bold text-lg my-4" style="color:var(--bone)">Intelligence</h4>
+          <p class="text-xs leading-relaxed" style="color:var(--ash)">Oct 2025&ndash;Oct 2026 &middot; Lab simulation rollout. Agents propose; sign-off shrinks to exceptions only.</p>
+        </div>
+        <div class="p-8" style="background:var(--void)">
+          <span class="font-mono text-xs" style="color:var(--ash-dim)">PHASE 03</span>
+          <h4 class="font-display font-bold text-lg my-4" style="color:var(--bone)">Expansion</h4>
+          <p class="text-xs leading-relaxed" style="color:var(--ash-dim)">Oct 2026&ndash;Oct 2027 &middot; Academy Nexus launch. First cities run the full loop unattended.</p>
+        </div>
+        <div class="p-8" style="background:var(--void)">
+          <span class="font-mono text-xs" style="color:var(--ash-dim)">PHASE 04</span>
+          <h4 class="font-display font-bold text-lg my-4" style="color:var(--bone)">Standardization</h4>
+          <p class="text-xs leading-relaxed" style="color:var(--ash-dim)">Oct 2027&ndash;Apr 2029 &middot; Global ISO certification. Nexus DAO holds the only remaining override key.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        function addLog() {
-            const p = document.createElement('p');
-            p.textContent = `> ${logs[i % logs.length]}`;
-            if (i % 2 === 0) p.classList.add('text-zinc-500');
-            terminal.appendChild(p);
-            if (terminal.children.length > 13) terminal.removeChild(terminal.firstChild);
-            i++;
-            setTimeout(addLog, Math.random() * 2000 + 1000);
-        }
-        addLog();
-    </script>
+  <!-- STACK -->
+  <section id="stack" class="py-28 border-t px-6" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-10" style="color:var(--ash-dim)">Stack</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 font-mono text-[11px] uppercase gap-px" style="background:var(--line)">
+        <div class="p-6" style="background:var(--panel)"><span style="color:var(--ash-dim)">AI Core</span><br><span style="color:var(--bone)">Bittensor (TAO)</span></div>
+        <div class="p-6" style="background:var(--panel)"><span style="color:var(--ash-dim)">Protocol</span><br><span style="color:var(--bone)">Base / L2 zkEVM</span></div>
+        <div class="p-6" style="background:var(--panel)"><span style="color:var(--ash-dim)">Compute</span><br><span style="color:var(--bone)">DePIN / Render</span></div>
+        <div class="p-6" style="background:var(--panel)"><span style="color:var(--ash-dim)">Privacy</span><br><span style="color:var(--bone)">ZK-Proofs / MiCA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section class="py-28 px-6 border-t" style="border-color:var(--line)">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-6" style="color:var(--ash-dim)">Governance</h2>
+      <h3 class="font-display text-3xl font-bold mb-5" style="color:var(--bone)">The only human step left is the override, and it's optional.</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--ash)">Nexus DAO token-holders retain a single emergency-pause right over the loop. Every other decision &mdash; sensing, proposing, executing, verifying, learning &mdash; runs without a queue, a ticket, or a person waiting on the other end.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-28 px-6 border-t" style="border-color:var(--line)">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-mono text-[10px] uppercase tracking-[0.5em] mb-12" style="color:var(--ash-dim)">Frequently Asked</h2>
+      <div class="space-y-10">
+        <article>
+          <h3 class="font-display text-xl font-bold mb-3" style="color:var(--bone)">What is CoreNuTen?</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">CoreNuTen is a self-governing AI-blockchain entity that runs a closed sense &rarr; decide &rarr; act &rarr; verify &rarr; learn loop on its own treasury and infrastructure, then runs the same loop for every smart city it deploys &mdash; without a human approving each cycle.</p>
+        </article>
+        <article>
+          <h3 class="font-display text-xl font-bold mb-3" style="color:var(--bone)">How does CoreNuTen's autonomous loop work?</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">Five continuous on-chain stages: Sense (oracle-fed telemetry), Decide (Bittensor-coordinated agent proposals against a fixed reward function), Act (Base / L2 on-chain execution), Verify (independent ZK-proof attestation against sensed telemetry), and Learn (reward-weighted updates that feed back into Sense).</p>
+        </article>
+        <article>
+          <h3 class="font-display text-xl font-bold mb-3" style="color:var(--bone)">What blockchain and AI stack does it use?</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">AI core on Bittensor (TAO), settlement on Base / L2 zkEVM, compute sourced via DePIN networks such as Render, and privacy/compliance via zero-knowledge proofs aligned with MiCA.</p>
+        </article>
+        <article>
+          <h3 class="font-display text-xl font-bold mb-3" style="color:var(--bone)">What human oversight remains?</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">Nexus DAO token-holders retain one optional emergency-pause right over the loop. Every other decision runs without a queue, ticket, or person waiting on the other end.</p>
+        </article>
+        <article>
+          <h3 class="font-display text-xl font-bold mb-3" style="color:var(--bone)">What are the three architectural pillars?</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ash)">Vault (ethical governance, on-chain policy verifiability), Forge (autonomous energy-grid and IoT optimization), and Lab (neuromorphic and quantum-informed simulation R&amp;D).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-28 px-6 border-t text-center" style="border-color:var(--line)">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="font-display text-4xl font-bold mb-5" style="color:var(--bone)">Ready to hand the loop to something that closes it?</h2>
+      <p class="text-sm mb-10" style="color:var(--ash)">Reach the Nexus team to discuss deployment, integration, or research partnerships.</p>
+      <a href="mailto:nexus@corenuten.xyz" class="font-mono text-[11px] uppercase tracking-widest bg-white text-black px-6 py-3 hover:bg-zinc-200 transition-colors inline-block">Init Nexus &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="py-16 border-t px-6 font-mono text-[10px] uppercase tracking-widest" style="border-color:var(--line); color:var(--ash-dim)">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <span>&copy; 2026 CoreNuTen &mdash; A Self-Governing Infrastructure Entity</span>
+    <div class="flex gap-8">
+      <a href="#loop" class="hover:text-white transition-colors">The Loop</a>
+      <a href="#city" class="hover:text-white transition-colors">City Layer</a>
+      <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const clockEl = document.getElementById('sim-clock');
+  function tickClock(){
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    clockEl.textContent = `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}.${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  const heroLogs = [
+    "Self-check: no pending human approvals.",
+    "Vault.v1: milestone verified, settled on-chain.",
+    "Forge.v1: telemetry synced via oracle network.",
+    "Lab_Agent: energy simulation, Q4 cohort, complete.",
+    "Nexus: 50,000+ autonomous agents connected.",
+    "Learn: agent weights updated from Verify stage.",
+    "Security: quantum-resistant cryptography active.",
+    "Loop: cycle #4118 closed in 340ms, no escalation."
+  ];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const terminal = document.getElementById('terminal-content');
+  let hi = 0;
+  function addHeroLog(){
+    const p = document.createElement('p');
+    p.textContent = `> ${heroLogs[hi % heroLogs.length]}`;
+    if (hi % 2 === 0) p.style.color = 'var(--ash-dim)';
+    terminal.appendChild(p);
+    if (terminal.children.length > 6) terminal.removeChild(terminal.firstChild);
+    hi++;
+    if (!reduceMotion) setTimeout(addHeroLog, Math.random() * 1800 + 1400);
+  }
+  addHeroLog();
+
+  const labLogs = [
+    "SIM_042: Traffic load rebalanced, -12% congestion index.",
+    "SIM_043: Energy grid agent proposed 3 microgrid nodes.",
+    "ORACLE: IoT feed reconciled against on-chain state.",
+    "SETTLE: Milestone #118 verified and finalized, no review needed.",
+    "AGENT_LAB: Reinforcement pass complete, reward +0.4%.",
+    "AUDIT: Ethical governance check passed, no flags.",
+    "SIM_044: Water distribution model re-run at higher fidelity.",
+    "SETTLE: Vault checkpoint written to ledger."
+  ];
+  const labEl = document.getElementById('lab-log');
+  let li = 0;
+  function addLabLog(){
+    const p = document.createElement('p');
+    p.innerHTML = `<span style="color:var(--flux)">&gt;</span> ${labLogs[li % labLogs.length]}`;
+    labEl.appendChild(p);
+    if (labEl.children.length > 12) labEl.removeChild(labEl.firstChild);
+    li++;
+    if (!reduceMotion) setTimeout(addLabLog, Math.random() * 2200 + 1600);
+  }
+  addLabLog();
+
+  document.querySelectorAll('section > div').forEach(el => el.classList.add('fade-up'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+
 </body>
 </html>
